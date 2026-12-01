@@ -1,6 +1,41 @@
-// DATA DO PRÓXIMO ENCONTRO
 
-const proximoEncontro = new Date(2026, 10, 29, 14, 0, 0);
+// DESCOBRE O ÚLTIMO DOMINGO DE UM MÊS
+
+function calcularUltimoDomingo(ano, mes) {
+
+    const ultimoDia = new Date(ano, mes + 1, 0);
+
+    const diaDoEncontro = ultimoDia.getDate() - ultimoDia.getDay();
+
+    return new Date(ano, mes, diaDoEncontro, 15, 0, 0);
+}
+
+
+// DESCOBRE AUTOMATICAMENTE O PRÓXIMO ENCONTRO
+
+function calcularProximoEncontro() {
+
+    const agora = new Date();
+
+    let proximoEncontro = calcularUltimoDomingo(
+        agora.getFullYear(),
+        agora.getMonth()
+    );
+
+    // Se o encontro deste mês já passou,
+    // calcula o último domingo do próximo mês.
+
+    if (proximoEncontro <= agora) {
+
+        proximoEncontro = calcularUltimoDomingo(
+            agora.getFullYear(),
+            agora.getMonth() + 1
+        );
+
+    }
+
+    return proximoEncontro;
+}
 
 
 // FUNÇÃO DO CONTADOR
@@ -9,20 +44,9 @@ function atualizarContador() {
 
     const agora = new Date();
 
+    const proximoEncontro = calcularProximoEncontro();
+
     const diferenca = proximoEncontro - agora;
-
-
-    // VERIFICA SE O ENCONTRO JÁ COMEÇOU
-
-    if (diferenca <= 0) {
-
-        document.getElementById("mensagem-contador").textContent =
-            "Nosso encontro chegou! Um novo mistério nos espera.";
-
-        document.querySelector(".relogio").style.display = "none";
-
-        return;
-    }
 
 
     // CALCULA DIAS, HORAS, MINUTOS E SEGUNDOS

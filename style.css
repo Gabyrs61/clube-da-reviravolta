@@ -553,6 +553,19 @@ nav a:hover::after {
         line-height: 1.7;
     }
 
+    .parcerias {
+    padding: 50px 15px;
+}
+
+.container-parcerias {
+    flex-direction: column;
+    align-items: center;
+}
+
+.card-parceria {
+    width: 100%;
+    box-sizing: border-box;
+}
 
 }
 
@@ -636,4 +649,98 @@ nav a:hover::after {
 .card-mediadora a:hover {
     transform: translateY(-6px);
     box-shadow: 0 8px 25px #00000018;
+}
+
+
+
+/* SEÇÃO DA PLAYLIST */
+
+.playlist {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #f8f5f0;
+}
+
+.playlist h2 {
+    color: #6F5034;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.introducao-playlist {
+    max-width: 600px;
+    margin: 0 auto 35px;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.player-spotify {
+    max-width: 650px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000020;
+}
+
+.player-spotify iframe {
+    display: block;
+    border: none;
+}
+
+
+/* SEÇÃO DE PARCERIAS */
+
+.parcerias {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #f4f0e9;
+}
+
+.parcerias h2 {
+    color: #6F5034;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.introducao-parcerias {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.container-parcerias {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.card-parceria {
+    flex: 1;
+    background-color: #fff;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-parceria:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px #00000020;
+}
+
+.card-parceria h3 {
+    color: #A77D50;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.card-parceria p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.7;
 }

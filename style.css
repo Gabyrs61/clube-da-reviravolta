@@ -522,3 +522,78 @@ nav a:hover::after {
     }
 
 }
+
+
+
+/* SEÇÃO DAS MEDIADORAS */
+
+.mediadoras {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.introducao-mediadoras {
+    max-width: 650px;
+    margin: 20px auto 45px;
+    line-height: 1.8;
+    color: #666;
+}
+
+.container-mediadoras {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card-mediadora {
+    flex: 1;
+    max-width: 450px;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #00000010;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-mediadora img {
+    width: 100%;
+    max-width: 320px;
+    height: 380px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.card-mediadora h3 {
+    color: #A77D50;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.card-mediadora p {
+    line-height: 1.8;
+    text-align: left;
+    color: #555;
+    font-size: 15px;
+}
+
+.card-mediadora a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #A77D50;
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 1px solid #A77D50;
+    padding-bottom: 4px;
+    transition: 0.3s;
+}
+
+.card-mediadora a:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px #00000018;
+}

@@ -744,3 +744,32 @@ nav a:hover::after {
     font-size: 15px;
     line-height: 1.7;
 }
+
+
+/* INSTAGRAM DO CLUBE */
+
+.instagram-clube {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.instagram-clube a {
+    display: inline-block;
+    color: #A77D50;
+    border: 1px solid #A77D50;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.instagram-clube a:hover {
+    background-color: #A77D50;
+    color: white;
+}
+
+.instagram-clube span {
+    margin-right: 8px;
+    font-size: 18px;
+}

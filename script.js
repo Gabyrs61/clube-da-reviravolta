@@ -22,9 +22,6 @@ function calcularProximoEncontro() {
         agora.getMonth()
     );
 
-    // Se o encontro deste mês já passou,
-    // calcula o último domingo do próximo mês.
-
     if (proximoEncontro <= agora) {
 
         proximoEncontro = calcularUltimoDomingo(
@@ -38,7 +35,7 @@ function calcularProximoEncontro() {
 }
 
 
-// FUNÇÃO DO CONTADOR
+// FUNÇÃO DO CONTADOR REGRESSIVO
 
 function atualizarContador() {
 
@@ -47,9 +44,6 @@ function atualizarContador() {
     const proximoEncontro = calcularProximoEncontro();
 
     const diferenca = proximoEncontro - agora;
-
-
-    // CALCULA DIAS, HORAS, MINUTOS E SEGUNDOS
 
     const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
 
@@ -62,13 +56,19 @@ function atualizarContador() {
 
     // ATUALIZA OS NÚMEROS NO HTML
 
-    document.getElementById("dias").textContent = dias;
+    const elementoDias = document.getElementById("dias");
+    const elementoHoras = document.getElementById("horas");
+    const elementoMinutos = document.getElementById("minutos");
+    const elementoSegundos = document.getElementById("segundos");
 
-    document.getElementById("horas").textContent = horas;
+    if (!elementoDias || !elementoHoras || !elementoMinutos || !elementoSegundos) {
+        return;
+    }
 
-    document.getElementById("minutos").textContent = minutos;
-
-    document.getElementById("segundos").textContent = segundos;
+    elementoDias.textContent = String(dias).padStart(2, "0");
+    elementoHoras.textContent = String(horas).padStart(2, "0");
+    elementoMinutos.textContent = String(minutos).padStart(2, "0");
+    elementoSegundos.textContent = String(segundos).padStart(2, "0");
 
 }
 
@@ -78,3 +78,65 @@ function atualizarContador() {
 atualizarContador();
 
 setInterval(atualizarContador, 1000);
+
+
+// ANIMAÇÃO DOS NÚMEROS DO CLUBE
+
+const contadores = document.querySelectorAll(".numero-contador");
+
+const animarContadores = () => {
+
+    contadores.forEach(contador => {
+
+        const valorFinal = Number(contador.textContent);
+        const duracao = 800;
+        const inicio = performance.now();
+
+        function atualizarNumero(tempoAtual) {
+
+            const progresso = Math.min((tempoAtual - inicio) / duracao, 1);
+
+            const valorAtual = Math.floor(progresso * valorFinal);
+
+            contador.textContent = valorAtual;
+
+            if (progresso < 1) {
+                requestAnimationFrame(atualizarNumero);
+            } else {
+                contador.textContent = valorFinal;
+            }
+
+        }
+
+        requestAnimationFrame(atualizarNumero);
+
+    });
+
+};
+
+
+// OBSERVA QUANDO A SEÇÃO APARECE NA TELA
+
+const secaoNumeros = document.querySelector("#numeros");
+
+if (secaoNumeros) {
+
+    const observarNumeros = new IntersectionObserver((entradas) => {
+
+        entradas.forEach(entrada => {
+
+            if (entrada.isIntersecting) {
+
+                animarContadores();
+
+                observarNumeros.disconnect();
+
+            }
+
+        });
+
+    });
+
+    observarNumeros.observe(secaoNumeros);
+
+}

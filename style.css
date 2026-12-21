@@ -863,3 +863,31 @@ nav a:hover::after {
     color: #E3C49B;
     text-decoration: underline;
 }
+
+
+/* BOTÃO DO WHATSAPP */
+
+.whatsapp-clube {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.whatsapp-clube a {
+    display: inline-block;
+    padding: 12px 22px;
+    background-color: #267D53;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.whatsapp-clube a:hover {
+    background-color: #1E6543;
+    transform: translateY(-3px);
+}
+
+.whatsapp-clube span {
+    margin-right: 7px;
+}

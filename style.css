@@ -814,3 +814,52 @@ nav a:hover::after {
     font-size: 16px;
     margin: 0;
 }
+
+
+
+/* CONTATO PARA PARCERIAS */
+
+.contato-parcerias {
+    margin-top: 50px;
+    padding: 35px 25px;
+    background-color: #592B38;
+    border-radius: 12px;
+    text-align: center;
+    color: #F2EBDD;
+}
+
+.contato-parcerias h3 {
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.contato-parcerias p {
+    line-height: 1.7;
+}
+
+.botao-parceria {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 28px;
+    background-color: #A77D50;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-parceria:hover {
+    background-color: #C49A6C;
+    transform: translateY(-3px);
+}
+
+.email-parcerias {
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.email-parcerias a {
+    color: #E3C49B;
+    text-decoration: underline;
+}

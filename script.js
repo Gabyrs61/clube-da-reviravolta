@@ -140,3 +140,100 @@ if (secaoNumeros) {
     observarNumeros.observe(secaoNumeros);
 
 }
+
+
+
+// CARROSSEL DAS MEDIADORAS
+
+const slidesMediadoras = document.querySelectorAll(".slide-mediadora");
+
+const botaoAnterior = document.getElementById("anterior-mediadora");
+const botaoProximo = document.getElementById("proxima-mediadora");
+
+const contadorMediadora = document.getElementById("contador-mediadora");
+
+let slideAtual = 0;
+
+function mostrarSlide(indice) {
+
+    slidesMediadoras.forEach((slide) => {
+        slide.classList.remove("ativo");
+    });
+
+    slidesMediadoras[indice].classList.add("ativo");
+
+    contadorMediadora.textContent =
+        `0${indice + 1} / 0${slidesMediadoras.length}`;
+}
+
+botaoProximo.addEventListener("click", () => {
+
+    slideAtual++;
+
+    if (slideAtual >= slidesMediadoras.length) {
+        slideAtual = 0;
+    }
+
+    mostrarSlide(slideAtual);
+
+});
+
+botaoAnterior.addEventListener("click", () => {
+
+    slideAtual--;
+
+    if (slideAtual < 0) {
+        slideAtual = slidesMediadoras.length - 1;
+    }
+
+    mostrarSlide(slideAtual);
+
+});
+
+
+// CARROSSEL DOS DOSSIÊS LITERÁRIOS
+
+const slidesLivros = document.querySelectorAll(".slide-livro");
+
+const botaoAnteriorLivro = document.getElementById("anterior-livro");
+const botaoProximoLivro = document.getElementById("proximo-livro");
+
+const contadorLivro = document.getElementById("contador-livro");
+
+let livroAtual = 0;
+
+function mostrarLivro(indice) {
+
+    slidesLivros.forEach((slide) => {
+        slide.classList.remove("ativo");
+    });
+
+    slidesLivros[indice].classList.add("ativo");
+
+    contadorLivro.textContent =
+        `0${indice + 1} / 0${slidesLivros.length}`;
+}
+
+botaoProximoLivro.addEventListener("click", () => {
+
+    livroAtual++;
+
+    if (livroAtual >= slidesLivros.length) {
+        livroAtual = 0;
+    }
+
+    mostrarLivro(livroAtual);
+
+});
+
+botaoAnteriorLivro.addEventListener("click", () => {
+
+    livroAtual--;
+
+    if (livroAtual < 0) {
+        livroAtual = slidesLivros.length - 1;
+    }
+
+    mostrarLivro(livroAtual);
+
+});

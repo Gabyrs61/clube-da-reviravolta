@@ -539,11 +539,10 @@ nav a:hover::after {
         box-sizing: border-box;
     }
 
-    .card-mediadora img {
+     {
         max-width: 240px;
         height: 280px;
     }
-
     .card-mediadora h3 {
         font-size: 21px;
     }
@@ -585,42 +584,41 @@ nav a:hover::after {
     color: #666;
 }
 
+
+/* CARROSSEL DAS MEDIADORAS */
+
 .container-mediadoras {
+    position: relative;
+    max-width: 850px;
+    margin: 40px auto;
     display: flex;
     justify-content: center;
-    align-items: stretch;
-    gap: 40px;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-
-.container-mediadoras {
-    display: flex;
-    flex-direction: column;
     align-items: center;
 }
 
 .card-mediadora {
-    flex: 1;
-    max-width: 450px;
+    width: 100%;
+    max-width: 850px;
     background-color: #fff;
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 4px 20px #00000010;
     text-align: center;
-    transition: transform 0.3s, box-shadow 0.3s;
 }
 
+
 .card-mediadora img {
+    display: block;
     width: 100%;
-    max-width: 320px;
-    height: 380px;
-    object-fit: cover;
+    max-width: 700px;
+    height: auto;
+    object-fit: contain;
     object-position: center;
-    border-radius: 8px;
-    margin-bottom: 20px;
+    margin: 0 auto 25px;
+    border-radius: 10px;
 }
+
+
 
 .card-mediadora h3 {
     color: #A77D50;
@@ -647,8 +645,20 @@ nav a:hover::after {
 }
 
 .card-mediadora a:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 8px 25px #00000018;
+    color: #592B38;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .card-mediadora {
+        padding: 20px;
+    }
+
+    .card-mediadora img {
+        max-width: 100%;
+        height: 320px;
+    }
 }
 
 
@@ -890,4 +900,211 @@ nav a:hover::after {
 
 .whatsapp-clube span {
     margin-right: 7px;
+}
+
+
+/* CARROSSEL - CONTROLE DOS SLIDES */
+
+.slide-mediadora {
+    display: none;
+    animation: aparecerSlide 0.5s ease;
+}
+
+.slide-mediadora.ativo {
+    display: block;
+}
+
+@keyframes aparecerSlide {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* SETAS DE NAVEGAÇÃO */
+
+.navegacao-mediadoras {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 25px auto;
+}
+
+.seta-mediadora {
+    background-color: #592B38;
+    color: #F2EBDD;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.seta-mediadora:hover {
+    background-color: #A77D50;
+    transform: scale(1.1);
+}
+
+#contador-mediadora {
+    color: #A77D50;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+
+@media (max-width: 768px) {
+    .card-mediadora img {
+        max-width: 100%;
+        height: 280px;
+    }
+}
+
+
+/* CARROSSEL DE DOSSIÊS LITERÁRIOS */
+
+.carrossel-livros {
+    max-width: 850px;
+    margin: 40px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide-livro {
+    display: none;
+    width: 100%;
+    max-width: 750px;
+    padding: 35px;
+    background-color: #F5F0E8;
+    border: 1px solid #C9B99F;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #00000012;
+    text-align: center;
+}
+
+.slide-livro.ativo {
+    display: block;
+    animation: aparecerLivro 0.5s ease;
+}
+
+@keyframes aparecerLivro {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-livro img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: 390px;
+    object-fit: contain;
+    margin: 25px auto;
+    box-shadow: 3px 4px 12px #00000025;
+}
+
+.etiqueta {
+    display: block;
+    color: #A77D50;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.parceria-livro {
+    display: block;
+    color: #592B38;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.slide-livro h3 {
+    color: #592B38;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.slide-livro p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.mes-leitura {
+    color: #A77D50 !important;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.sinopse-livro {
+    max-width: 550px;
+    margin: 20px auto 0;
+}
+
+/* NAVEGAÇÃO DOS DOSSIÊS */
+
+.navegacao-livros {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 25px auto;
+}
+
+.seta-livro {
+    background-color: #592B38;
+    color: #F2EBDD;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.seta-livro:hover {
+    background-color: #A77D50;
+    transform: scale(1.1);
+}
+
+#contador-livro {
+    color: #A77D50;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVIDADE DOS DOSSIÊS */
+
+@media (max-width: 768px) {
+    .slide-livro {
+        padding: 25px 18px;
+    }
+
+    .slide-livro img {
+        max-width: 240px;
+        height: 340px;
+    }
+
+    .slide-livro h3 {
+        font-size: 25px;
+    }
 }

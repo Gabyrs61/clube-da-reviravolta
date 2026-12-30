@@ -1110,3 +1110,175 @@ nav a:hover::after {
         font-size: 25px;
     }
 }
+
+
+
+/* ARQUIVO DE LEITURAS */
+.arquivo-leituras {
+    padding: 70px 20px;
+    text-align: center;
+    background-color: #F2EBDD;
+}
+
+.arquivo-leituras h2 {
+    color: #592B38;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.descricao-livros {
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto 35px;
+    line-height: 1.7;
+}
+
+.carrossel-resenhas {
+    max-width: 850px;
+    margin: 40px auto;
+    display: flex;
+    justify-content: center;
+}
+
+.slide-resenha {
+    display: none;
+    width: 100%;
+    max-width: 750px;
+    padding: 35px;
+    background-color: #F5F0E8;
+    border: 1px solid #C9B99F;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #00000012;
+    text-align: center;
+}
+
+.slide-resenha.ativo {
+    display: block;
+    animation: aparecerResenha 0.5s ease;
+}
+
+@keyframes aparecerResenha {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-resenha img {
+    display: block;
+    width: 100%;
+    max-width: 230px;
+    height: 330px;
+    object-fit: contain;
+    margin: 25px auto;
+    box-shadow: 3px 4px 12px #00000025;
+}
+
+.slide-resenha h3 {
+    color: #592B38;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.autor-resenha {
+    color: #666;
+    font-size: 15px;
+}
+
+.mediadora-resenha {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #592B38;
+    background-color: #EAE0D2;
+    border: 1px solid #A77D50;
+    border-radius: 30px;
+    padding: 8px 15px;
+    margin: 15px auto;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.mediadora-resenha::after {
+    content: "♟";
+    color: #A77D50;
+    font-size: 17px;
+}
+
+.nota-resenha {
+    color: #A77D50;
+    font-size: 25px;
+    letter-spacing: 4px;
+    margin: 15px 0;
+}
+
+.texto-resenha {
+    max-width: 600px;
+    margin: 25px auto 0;
+    text-align: left;
+    line-height: 1.8;
+    color: #555;
+    font-size: 16px;
+}
+
+.texto-resenha p {
+    margin-bottom: 16px;
+}
+
+.navegacao-resenhas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 25px auto;
+}
+
+.seta-resenha {
+    background-color: #592B38;
+    color: #F2EBDD;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.seta-resenha:hover {
+    background-color: #A77D50;
+    transform: scale(1.1);
+}
+
+#contador-resenha {
+    color: #A77D50;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+    .slide-resenha {
+        padding: 25px 18px;
+    }
+
+    .slide-resenha img {
+        max-width: 200px;
+        height: 290px;
+    }
+
+    .slide-resenha h3 {
+        font-size: 25px;
+    }
+
+    .texto-resenha {
+        font-size: 15px;
+    }
+}
+

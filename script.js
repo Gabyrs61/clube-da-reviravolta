@@ -237,3 +237,44 @@ botaoAnteriorLivro.addEventListener("click", () => {
     mostrarLivro(livroAtual);
 
 });
+
+
+// CARROSSEL DO ARQUIVO DE LEITURAS
+
+const slidesResenhas = document.querySelectorAll(".slide-resenha");
+const botaoAnteriorResenha = document.getElementById("anterior-resenha");
+const botaoProximaResenha = document.getElementById("proxima-resenha");
+const contadorResenha = document.getElementById("contador-resenha");
+
+let resenhaAtual = 0;
+
+function mostrarResenha(indice) {
+    slidesResenhas.forEach((slide) => {
+        slide.classList.remove("ativo");
+    });
+
+    slidesResenhas[indice].classList.add("ativo");
+
+    contadorResenha.textContent =
+        `${String(indice + 1).padStart(2, "0")} / ${String(slidesResenhas.length).padStart(2, "0")}`;
+}
+
+botaoProximaResenha.addEventListener("click", () => {
+    resenhaAtual++;
+
+    if (resenhaAtual >= slidesResenhas.length) {
+        resenhaAtual = 0;
+    }
+
+    mostrarResenha(resenhaAtual);
+});
+
+botaoAnteriorResenha.addEventListener("click", () => {
+    resenhaAtual--;
+
+    if (resenhaAtual < 0) {
+        resenhaAtual = slidesResenhas.length - 1;
+    }
+
+    mostrarResenha(resenhaAtual);
+});

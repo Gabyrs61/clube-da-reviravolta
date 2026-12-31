@@ -280,30 +280,31 @@ botaoAnteriorResenha.addEventListener("click", () => {
 });
 
 
+
 // CARROSSEL DE DEPOIMENTOS
 
 const depoimentos = [
     {
-        texto: "Uma experiência incrível! É muito bom compartilhar teorias e descobrir novas perspectivas sobre cada história.",
-        autor: "— Leitora do Clube"
+        texto: "Os encontros são maravilhosos, dá para perceber o cuidado e carinho. Estou amando ser parte disso ❤️",
+        autor: "— Leitora Eilyn"
     },
     {
-        texto: "Cada encontro é uma surpresa. Nunca sabemos qual será a próxima reviravolta!",
-        autor: "— Leitora do Clube"
+        texto: "O clube parece um abraço, é muito bom compartilhar os surtos das reviravoltas com as amigas e amigos que sentem o mesmo que a gente. E as mediadoras são surreais! É cuidado e dedicação em cada detalhe, da divulgação ao acolhimento, dos encontros aos brindes. Animada para as próximas leituras.",
+        autor: "— Leitora Raquel"
     },
-
     {
-    texto: "Adoro participar! Cada leitura rende conversas incríveis.",
-    autor: "— Leitora do Clube"
-},
-{
-    texto: "Um clube que me fez enxergar os livros de suspense de outra maneira!",
-    autor: "— Leitora do Clube"
-}
+        texto: "Que alegria fazer parte desse clube! ❤️ Cada encontro, cada leitura e cada troca tornam tudo ainda mais especial. Feliz demais por fazer parte dessa turma maravilhosa! 📚❤️",
+        autor: "— Leitora Daiane"
+    },
+    {
+        texto: "Um clube que me fez enxergar os livros de suspense de outra maneira!",
+        autor: "— Leitora do Clube"
+    }
 
     // Novos depoimentos podem ser adicionados aqui!
 ];
 
+   
 const botaoAnteriorDepoimento = document.getElementById("anterior");
 const botaoProximoDepoimento = document.getElementById("proximo");
 const containerDepoimentos = document.querySelector(".depoimentos-container");
@@ -381,4 +382,3 @@ botaoAnteriorDepoimento.addEventListener("click", () => {
 });
 
 mostrarDepoimentos();
-

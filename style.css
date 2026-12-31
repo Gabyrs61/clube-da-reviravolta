@@ -355,11 +355,47 @@ nav a:hover::after {
     background-color: #F5F0E8;
     max-width: 350px;
     flex: 1;
-    padding: 25px;
+    padding: 30px 25px;
     border-radius: 8px;
     border-top: 3px solid #A77D50;
     box-shadow: 3px 4px 12px #00000015;
     text-align: center;
+    transition: transform 0.3s ease,box-shadow 0.3 ease;
+
+}
+
+    .depoimento p {
+    color: #555;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.depoimento span {
+    color: #A77D50;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* ANIMAÇÃO DOS DEPOIMENTOS */
+
+.depoimento {
+    animation: aparecerDepoimento 0.4s ease;
+}
+
+@keyframes aparecerDepoimento {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 /* SETAS DO CARROSSEL */
@@ -536,11 +572,17 @@ nav a:hover::after {
         margin: 25px auto;
     }
 
-    /* DEPOIMENTOS */
-    .depoimentos-container {
-        flex-direction: column;
-        align-items: center;
-    }
+   /* DEPOIMENTOS NO CELULAR */
+
+.depoimentos-container {
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.depoimento {
+    min-width: 0;
+}
 
     .depoimento {
         width: 100%;

@@ -572,22 +572,29 @@ nav a:hover::after {
         margin: 25px auto;
     }
 
-   /* DEPOIMENTOS NO CELULAR */
+    /* DEPOIMENTOS NO CELULAR */
+
+.depoimentos-carrossel {
+    gap: 8px;
+}
 
 .depoimentos-container {
-    flex-direction: row;
-    justify-content: center;
-    align-items: stretch;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
 }
 
 .depoimento {
-    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 22px 18px;
 }
 
-    .depoimento {
-        width: 100%;
-        max-width: 350px;
-    }
+.depoimento p {
+    font-size: 19px;
+    line-height: 1.5;
+}
 
     /* IMAGENS */
     img {

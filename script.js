@@ -278,3 +278,107 @@ botaoAnteriorResenha.addEventListener("click", () => {
 
     mostrarResenha(resenhaAtual);
 });
+
+
+// CARROSSEL DE DEPOIMENTOS
+
+const depoimentos = [
+    {
+        texto: "Uma experiência incrível! É muito bom compartilhar teorias e descobrir novas perspectivas sobre cada história.",
+        autor: "— Leitora do Clube"
+    },
+    {
+        texto: "Cada encontro é uma surpresa. Nunca sabemos qual será a próxima reviravolta!",
+        autor: "— Leitora do Clube"
+    },
+
+    {
+    texto: "Adoro participar! Cada leitura rende conversas incríveis.",
+    autor: "— Leitora do Clube"
+},
+{
+    texto: "Um clube que me fez enxergar os livros de suspense de outra maneira!",
+    autor: "— Leitora do Clube"
+}
+
+    // Novos depoimentos podem ser adicionados aqui!
+];
+
+const botaoAnteriorDepoimento = document.getElementById("anterior");
+const botaoProximoDepoimento = document.getElementById("proximo");
+const containerDepoimentos = document.querySelector(".depoimentos-container");
+const indicadores = document.getElementById("indicadores");
+
+let paginaAtual = 0;
+
+function mostrarDepoimentos() {
+
+    const inicio = paginaAtual * 2;
+    const depoimentosAtuais = depoimentos.slice(inicio, inicio + 2);
+
+    containerDepoimentos.innerHTML = "";
+
+    depoimentosAtuais.forEach(depoimento => {
+
+        const cartao = document.createElement("div");
+        cartao.classList.add("depoimento");
+
+        cartao.innerHTML = `
+            <p>"${depoimento.texto}"</p>
+            <span>${depoimento.autor}</span>
+        `;
+
+        containerDepoimentos.appendChild(cartao);
+
+    });
+
+    atualizarIndicadores();
+}
+
+function atualizarIndicadores() {
+
+    indicadores.innerHTML = "";
+
+    const totalPaginas = Math.ceil(depoimentos.length / 2);
+
+    for (let i = 0; i < totalPaginas; i++) {
+
+        const bolinha = document.createElement("span");
+
+        bolinha.classList.add("indicador-depoimento");
+
+        if (i === paginaAtual) {
+            bolinha.classList.add("ativo");
+        }
+
+        bolinha.addEventListener("click", () => {
+            paginaAtual = i;
+            mostrarDepoimentos();
+        });
+
+        indicadores.appendChild(bolinha);
+    }
+}
+
+botaoProximoDepoimento.addEventListener("click", () => {
+
+    const totalPaginas = Math.ceil(depoimentos.length / 2);
+
+    paginaAtual = (paginaAtual + 1) % totalPaginas;
+
+    mostrarDepoimentos();
+
+});
+
+botaoAnteriorDepoimento.addEventListener("click", () => {
+
+    const totalPaginas = Math.ceil(depoimentos.length / 2);
+
+    paginaAtual = (paginaAtual - 1 + totalPaginas) % totalPaginas;
+
+    mostrarDepoimentos();
+
+});
+
+mostrarDepoimentos();
+

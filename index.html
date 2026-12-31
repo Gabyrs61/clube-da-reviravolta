@@ -653,6 +653,7 @@
 
 
 
+
 <!-- DEPOIMENTOS -->
 <section id="depoimentos" class="conteudo">
 
@@ -663,29 +664,44 @@
         E cada encontro cria novas histórias para contar.
     </p>
 
-    <div class="depoimentos-container">
+    <div class="depoimentos-carrossel">
 
-        <div class="depoimento">
-            <p>
-                "Uma experiência incrível! É muito bom
-                compartilhar teorias e descobrir novas
-                perspectivas sobre cada história."
-            </p>
-            <span>— Leitora do Clube</span>
+        <button class="seta-depoimento" id="anterior" aria-label="Depoimentos anteriores">
+            &#10094;
+        </button>
+
+        <div class="depoimentos-container">
+
+            <div class="depoimento">
+                <p>
+                    "Uma experiência incrível! É muito bom
+                    compartilhar teorias e descobrir novas
+                    perspectivas sobre cada história."
+                </p>
+                <span>— Leitora do Clube</span>
+            </div>
+
+            <div class="depoimento">
+                <p>
+                    "Cada encontro é uma surpresa.
+                    Nunca sabemos qual será a próxima
+                    reviravolta!"
+                </p>
+                <span>— Leitora do Clube</span>
+            </div>
+
         </div>
 
-        <div class="depoimento">
-            <p>
-                "Cada encontro é uma surpresa.
-                Nunca sabemos qual será a próxima
-                reviravolta!"
-            </p>
-            <span>— Leitora do Clube</span>
-        </div>
+        <button class="seta-depoimento" id="proximo" aria-label="Próximos depoimentos">
+            &#10095;
+        </button>
 
     </div>
 
+    <div class="indicadores-depoimentos" id="indicadores"></div>
+
 </section>
+
 
 
 
